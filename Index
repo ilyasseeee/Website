@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roblox Link</title>
+  <style>
+    :root {
+      /* --- اختر الثيم هنا: retro90s, neon, classic, realistic --- */
+      --theme: retro90s;
+
+      /* ألوان عامة */
+      --text: #fff;
+      --muted: #bbb;
+      --accent: #ff2d55;
+      --bg1: #0f1724;
+      --bg2: #071020;
+    }
+
+    /* 90s Retro */
+    :root[theme="retro90s"] {
+      --bg1: #ff7eb9;
+      --bg2: #8fd3f4;
+      --accent: #ff65a3;
+    }
+
+    /* Neon */
+    :root[theme="neon"] {
+      --bg1: #000010;
+      --bg2: #020024;
+      --accent: #39ff14;
+    }
+
+    /* Classic */
+    :root[theme="classic"] {
+      --bg1: #f2f2f2;
+      --bg2: #cccccc;
+      --accent: #ff0000;
+      --text: #000;
+      --muted: #555;
+    }
+
+    /* Photorealistic */
+    :root[theme="realistic"] {
+      --bg1: #222;
+      --bg2: #111;
+      --accent: #ffcc00;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 500px;
+      padding: 20px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 25px;
+      font-size: 18px;
+      font-weight: bold;
+      background: var(--accent);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .counter {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- الصورة -->
+    <img id="roblox-img" src="" alt="Roblox Image">
+
+    <!-- الزر -->
+    <a id="locker-btn" class="btn" href="#" target="_blank">🔓 افتح الـ Locker</a>
+
+    <!-- العداد -->
+    <div class="counter">عدد الضغطات: <span id="click-count">0</span></div>
+  </div>
+
+  <script>
+    // --- إعدادك الشخصي ---
+    const theme = "retro90s"; // بدّل الثيم: retro90s, neon, classic, realistic
+    const contentLockerURL = "CONTENT_LOCKER_URL"; // حط هنا رابط الكونت لوكر
+    const images = {
+      retro90s: "https://i.imgur.com/NbXGvL2.jpg",
+      neon: "https://i.imgur.com/ScHw6FL.jpg",
+      classic: "https://i.imgur.com/SH3clVj.jpg",
+      realistic: "https://i.imgur.com/qGrMSbI.jpg"
+    };
+
+    // --- تطبيق الثيم والصورة ---
+    document.documentElement.setAttribute("theme", theme);
+    document.getElementById("roblox-img").src = images[theme];
+
+    // --- إعداد الزر ---
+    const btn = document.getElementById("locker-btn");
+    const counter = document.getElementById("click-count");
+    let clicks = 0;
+    btn.href = contentLockerURL;
+    btn.addEventListener("click", () => {
+      clicks++;
+      counter.textContent = clicks;
+      // ممكن تضيف هنا Google Analytics event
+    });
+  </script>
+</body>
+</html>
